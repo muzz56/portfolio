@@ -29,7 +29,7 @@
 :root{
   --bg:#0B0C24; --bg2:#101236; --surface:#14173F; --raised:#1C2058; --ink:#ECEBFF; --muted:#A4A7D8; --line:rgba(164,167,216,.16); --line2:#2E3270;
   --accent:#B9A7FF; --violet:#7C5CFF; --warm:#FFC857; --sky:#7FD8FF; --mint:#6EF2C2; --particle:#C8BDFF; --particle-hot:#FFC857;
-  --app-nimbus:#FF7A5C; --app-pocket:#3DDC97; --app-trace:#C4EF5E; --app-payout:#F5B52A; --app-hearth:#8AA4FF;
+  --app-nimbus:#FF7A5C; --app-pocket:#3DDC97; --app-trace:#12C6DE; --app-payout:#F5B52A; --app-hearth:#8AA4FF;
   --a0:#0B0C24; --a1:#4B34D6; --a2:#0B6F94; --a3:#E08600;
   --bezel:#04051A; --glass:rgba(20,23,63,.55);
   --font:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
@@ -40,7 +40,7 @@
 :root[data-theme="light"]{
   --bg:#EEF0FB; --bg2:#E4E7F8; --surface:#E6E8F8; --raised:#FFFFFF; --ink:#171A45; --muted:#4B5084; --line:rgba(23,26,69,.12); --line2:#C6CAE8;
   --accent:#5B45E0; --violet:#5B45E0; --warm:#A85A00; --sky:#0B6F94; --mint:#0E8A62; --particle:#2B2F7C; --particle-hot:#E08600;
-  --app-nimbus:#A93216; --app-pocket:#0A6B45; --app-trace:#4F6B00; --app-payout:#8A5A00; --app-hearth:#2448D8;
+  --app-nimbus:#A93216; --app-pocket:#0A6B45; --app-trace:#086A78; --app-payout:#8A5A00; --app-hearth:#2448D8;
   --a0:#EEF0FB; --a1:#B8A9FF; --a2:#A8E2F8; --a3:#FFD58A;
   --bezel:#171A45; --glass:rgba(255,255,255,.6);
   color-scheme:light;
@@ -523,6 +523,15 @@ pre{margin:0 0 18px;padding:16px 18px;background:var(--bg);border:1px solid var(
 .pv-api .cl{display:flex;gap:8px;flex-wrap:wrap}.pv-api .cl span{font-size:.64rem;font-weight:650;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
 @keyframes apires{0%,20%{opacity:.25;transform:translateY(4px)}35%,100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pv-api pre.res{animation:none}}
+.pv-mf .sh{width:min(88%,330px);border-radius:14px;border:1px solid var(--line2);background:var(--bg);padding:10px;display:grid;gap:8px}
+.pv-mf .top{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;padding:6px 10px;border-radius:9px;background:color-mix(in srgb,var(--c) 16%,transparent)}
+.pv-mf .top b{color:var(--c);font-weight:700}.pv-mf .top span{color:var(--muted);font-family:var(--mono);font-size:.62rem}
+.pv-mf .rm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pv-mf .rm i{font-style:normal;font-size:.66rem;font-weight:650;color:var(--muted);height:44px;display:grid;place-items:center;border-radius:9px;border:1.5px dashed color-mix(in srgb,var(--c) 45%,transparent);animation:mfin 4s ease-in-out infinite}
+.pv-mf .rm i:nth-child(2){animation-delay:.25s}.pv-mf .rm i:nth-child(3){animation-delay:.5s}.pv-mf .rm i:nth-child(4){animation-delay:.75s}
+.pv-mf .rm i.vue{color:var(--c)}
+@keyframes mfin{0%,10%{opacity:.35}25%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pv-mf .rm i{animation:none}}
 @media (max-width:760px){.projects{grid-template-columns:1fr}}
 
 /* Contact */
@@ -844,8 +853,8 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.9rem;border-top:1px sol
             <div class="kicker"><span class="live"><i></i>Live</span><span>Telecom</span></div>
             <h3>Activate</h3>
             <p class="tag">Carrier self-serve, end to end</p>
-            <p>Choose a plan, pick an eSIM or SIM, bring your number, pay with a test card, then manage it all from an account area, including a full phone upgrade. It follows the journeys I’ve built at TELUS for Public Mobile and Koodo, rebuilt with a fictional brand and original code.</p>
-            <div class="stackl"><span>React</span><span>TypeScript</span><span>Vite</span><span>Zustand</span><span>React Router</span><span>Tailwind</span></div>
+            <p>Choose a plan, pick an eSIM or SIM, bring your number, pay with a test card, then manage it all from an account area, including a full phone upgrade. It runs on the live Nimbus API and falls back to an offline demo. It follows the journeys I’ve built at TELUS for Public Mobile and Koodo, rebuilt with a fictional brand and original code.</p>
+            <div class="stackl"><span>React</span><span>TypeScript</span><span>Vite</span><span>GraphQL</span><span>Zustand</span><span>Tailwind</span></div>
             <div class="plinks"><a href="https://muzz56.github.io/activate-demo/" target="_blank" rel="noopener">Open live demo ↗</a><a href="https://github.com/muzz56/activate-demo" target="_blank" rel="noopener">Code ↗</a></div>
             <p class="ai-note"><b>✦</b>Built with AI-assisted engineering (Claude Code)</p>
           </div>
@@ -856,9 +865,21 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.9rem;border-top:1px sol
             <div class="kicker"><span class="live"><i></i>Live</span><span>React Native</span></div>
             <h3>Nimbus</h3>
             <p class="tag">A carrier’s self-care app, on iOS, Android and the web</p>
-            <p>Onboarding with OTP and biometrics, eSIM or SIM, a new or transferred number, then tabs for usage, payments, add-ons, rewards and support. It follows the mobile journeys I’ve built at TELUS for Public Mobile and Koodo, rebuilt with a fictional brand and original code.</p>
-            <div class="stackl"><span>Expo</span><span>React Native</span><span>Expo Router</span><span>Reanimated</span><span>TypeScript</span></div>
+            <p>Onboarding with OTP and biometrics, eSIM or SIM, a new or transferred number, then tabs for usage, payments, add-ons, rewards and support, on the live Nimbus API with an offline fallback. It follows the mobile journeys I’ve built at TELUS for Public Mobile and Koodo, rebuilt with a fictional brand and original code.</p>
+            <div class="stackl"><span>Expo</span><span>React Native</span><span>Expo Router</span><span>GraphQL</span><span>Reanimated</span><span>TypeScript</span></div>
             <div class="plinks"><a href="https://muzz56.github.io/nimbus-app/" target="_blank" rel="noopener">Open live demo ↗</a><a href="https://github.com/muzz56/nimbus-app" target="_blank" rel="noopener">Code ↗</a></div>
+            <p class="ai-note"><b>✦</b>Built with AI-assisted engineering (Claude Code)</p>
+          </div>
+        </article>
+        <article class="proj spot tilt rv" style="--c:var(--app-nimbus)">
+          <div class="pv pv-mf" aria-hidden="true"><div class="sh"><div class="top"><b>Shell</b><span>React host</span></div><div class="rm"><i>Account</i><i>Payments</i><i>Shop</i><i class="vue">Support · Vue</i></div></div></div>
+          <div class="pbody">
+            <div class="kicker"><span class="live"><i></i>Live</span><span>Micro-frontends</span></div>
+            <h3>Nimbus My Account</h3>
+            <p class="tag">One portal, five apps, deployed on their own</p>
+            <p>A self-care portal where a React shell loads four remote apps at runtime with Module Federation: account, payments, shop and a support app written in Vue. Each team’s app builds, versions and ships separately, and an outage in one doesn’t take down the rest.</p>
+            <div class="stackl"><span>Module Federation 2.0</span><span>Rsbuild</span><span>React 19</span><span>Vue 3</span><span>Turborepo</span><span>TypeScript</span></div>
+            <div class="plinks"><a href="https://nimbus-my-account.vercel.app/" target="_blank" rel="noopener">Open live demo ↗</a><a href="https://github.com/muzz56/nimbus-portal" target="_blank" rel="noopener">Code ↗</a></div>
             <p class="ai-note"><b>✦</b>Built with AI-assisted engineering (Claude Code)</p>
           </div>
         </article>
@@ -872,7 +893,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.9rem;border-top:1px sol
             <div class="kicker"><span class="live"><i></i>Live</span><span>Backend · GraphQL</span></div>
             <h3>Nimbus API</h3>
             <p class="tag">One GraphQL API for the web and mobile apps</p>
-            <p>The backend built for Activate and the Nimbus app: sign-in with emailed codes and rotating refresh tokens, quotes and promo codes, checkout that never charges twice, live order status over server-sent events, rate limits and per-customer access checks, on Postgres.</p>
+            <p>The backend that the Activate web app and the Nimbus mobile app both run on: sign-in with emailed codes and rotating refresh tokens, quotes and promo codes, checkout that never charges twice, live order status over server-sent events, rate limits and per-customer access checks, on Postgres.</p>
             <div class="stackl"><span>GraphQL Yoga</span><span>Prisma</span><span>Postgres (Neon)</span><span>Vercel Functions</span><span>TypeScript</span><span>zod</span></div>
             <div class="plinks"><a href="https://nimbus-api-omega.vercel.app/api/graphql" target="_blank" rel="noopener">Open GraphQL playground ↗</a><a href="https://github.com/muzz56/nimbus-api" target="_blank" rel="noopener">Code ↗</a></div>
             <p class="ai-note"><b>✦</b>Built with AI-assisted engineering (Claude Code)</p>
