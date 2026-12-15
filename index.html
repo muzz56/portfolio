@@ -29,6 +29,7 @@
 :root{
   --bg:#0B0C24; --bg2:#101236; --surface:#14173F; --raised:#1C2058; --ink:#ECEBFF; --muted:#A4A7D8; --line:rgba(164,167,216,.16); --line2:#2E3270;
   --accent:#B9A7FF; --violet:#7C5CFF; --warm:#FFC857; --sky:#7FD8FF; --mint:#6EF2C2; --particle:#C8BDFF; --particle-hot:#FFC857;
+  --app-nimbus:#FF7A5C; --app-pocket:#3DDC97; --app-trace:#C4EF5E; --app-payout:#F5B52A; --app-hearth:#8AA4FF;
   --a0:#0B0C24; --a1:#4B34D6; --a2:#0B6F94; --a3:#E08600;
   --bezel:#04051A; --glass:rgba(20,23,63,.55);
   --font:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
@@ -39,6 +40,7 @@
 :root[data-theme="light"]{
   --bg:#EEF0FB; --bg2:#E4E7F8; --surface:#E6E8F8; --raised:#FFFFFF; --ink:#171A45; --muted:#4B5084; --line:rgba(23,26,69,.12); --line2:#C6CAE8;
   --accent:#5B45E0; --violet:#5B45E0; --warm:#A85A00; --sky:#0B6F94; --mint:#0E8A62; --particle:#2B2F7C; --particle-hot:#E08600;
+  --app-nimbus:#A93216; --app-pocket:#0A6B45; --app-trace:#4F6B00; --app-payout:#8A5A00; --app-hearth:#2448D8;
   --a0:#EEF0FB; --a1:#B8A9FF; --a2:#A8E2F8; --a3:#FFD58A;
   --bezel:#171A45; --glass:rgba(255,255,255,.6);
   color-scheme:light;
@@ -470,7 +472,8 @@ pre{margin:0 0 18px;padding:16px 18px;background:var(--bg);border:1px solid var(
 .pv-act .st span:nth-child(2){animation:pulse 2.4s infinite}
 @keyframes pulse{50%{opacity:.45}}
 .pv-pk{display:flex;gap:12px;align-items:center}
-.pv-pk .cardm{width:150px;height:92px;border-radius:14px;background:linear-gradient(135deg,#FFC857,#E08600 60%,#B04A00);color:#1A1200;padding:12px;font-weight:800;font-size:1.05rem;box-shadow:0 18px 40px -18px #E08600;transform:rotate(-6deg)}
+.pv-pk .cardm{width:150px;height:92px;border-radius:14px;background:linear-gradient(135deg,#5BE5A8,#1F9D68 60%,#0B5C3C);color:#04140D;padding:12px;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums;box-shadow:0 18px 40px -18px #1F9D68;transform:rotate(-6deg)}
+.pv-pk .cardm em{display:block;font-style:normal;font-size:.62rem;font-weight:700;margin-top:6px}
 .pv-pk .cardm small{display:block;font-size:.62rem;font-weight:600;opacity:.7}
 .pv-pk .rowsm{display:grid;gap:6px}
 .pv-pk .rowsm span{width:110px;height:22px;border-radius:8px;background:color-mix(in srgb,var(--ink) 10%,transparent);animation:txin 2.8s infinite}
@@ -506,6 +509,13 @@ pre{margin:0 0 18px;padding:16px 18px;background:var(--bg);border:1px solid var(
 .pv-gu .tiers3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pv-gu .tiers3 i{height:62px;border-radius:10px;background:color-mix(in srgb,var(--c) 14%,var(--raised));border:1px solid var(--line2);animation:snap 3.6s infinite}
 .pv-gu .tiers3 i:nth-child(2){animation-delay:.15s;border-color:var(--c)}.pv-gu .tiers3 i:nth-child(3){animation-delay:.3s}
+.pv-hb .hb{display:grid;gap:10px;width:min(88%,320px)}
+.pv-hb .drop{display:grid;place-items:center;height:70px;border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--c) 60%,transparent);background:var(--bg);font-size:.74rem;color:var(--muted)}
+.pv-hb .hbp{height:6px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.pv-hb .hbp i{display:block;height:100%;width:62%;background:var(--c);border-radius:inherit;transform-origin:0 50%;animation:hbload 3.2s ease-in-out infinite}
+.pv-hb .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.66rem;color:var(--muted)}.pv-hb .meta b{color:var(--c);font-weight:500}
+@keyframes hbload{0%{transform:scaleX(.08)}70%,100%{transform:scaleX(1.6)}}
+@media (prefers-reduced-motion:reduce){.pv-hb .hbp i{animation:none}}
 @media (max-width:760px){.projects{grid-template-columns:1fr}}
 
 /* Contact */
@@ -821,18 +831,19 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.9rem;border-top:1px sol
       <h2 id="projects-h" class="split">Things I’m building in the open</h2>
       <p class="intro rv">Independent projects with fictional brands and data, built with AI-assisted engineering. Each one gets a live demo and public code as it ships.</p>
       <div class="projects">
-        <article class="proj spot tilt rv" style="--c:var(--accent)">
+        <article class="proj spot tilt rv" style="--c:var(--app-nimbus)">
           <div class="pv pv-act" aria-hidden="true"><div class="q"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="st"><span>eSIM ready</span><span>Transferring number…</span><span>Plan: 50 GB</span></div></div>
           <div class="pbody">
-            <div class="kicker"><span class="live"><i></i>Building now</span><span>Telecom</span></div>
+            <div class="kicker"><span class="live"><i></i>Live</span><span>Telecom</span></div>
             <h3>Activate</h3>
             <p class="tag">Carrier self-serve, end to end</p>
-            <p>eSIM and SIM activation, number transfer, phone upgrades, plan changes and a tokenized checkout, with an account dashboard after. It follows the journeys I’ve built at TELUS for Public Mobile and Koodo, rebuilt with a fictional brand and original code.</p>
-            <div class="stackl"><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>Stripe test mode</span><span>ISR</span></div>
+            <p>Choose a plan, pick an eSIM or SIM, bring your number, pay with a test card, then manage it all from an account area, including a full phone upgrade. It follows the journeys I’ve built at TELUS for Public Mobile and Koodo, rebuilt with a fictional brand and original code.</p>
+            <div class="stackl"><span>React</span><span>TypeScript</span><span>Vite</span><span>Zustand</span><span>React Router</span><span>Tailwind</span></div>
+            <div class="plinks"><a href="https://muzz56.github.io/activate-demo/" target="_blank" rel="noopener">Open live demo ↗</a><a href="https://github.com/muzz56/activate-demo" target="_blank" rel="noopener">Code ↗</a></div>
             <p class="ai-note"><b>✦</b>Built with AI-assisted engineering (Claude Code)</p>
           </div>
         </article>
-        <article class="proj spot tilt rv" style="--c:var(--mint)">
+        <article class="proj spot tilt rv" style="--c:var(--app-nimbus)">
           <div class="pv pv-nb" aria-hidden="true"><div class="ph"><div class="nbr"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15"/></svg><b>12.4<small>GB left</small></b></div><div class="nbt"><i></i><i class="on"></i><i></i><i></i></div></div></div>
           <div class="pbody">
             <div class="kicker"><span class="live"><i></i>Live</span><span>React Native</span></div>
@@ -844,19 +855,19 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.9rem;border-top:1px sol
             <p class="ai-note"><b>✦</b>Built with AI-assisted engineering (Claude Code)</p>
           </div>
         </article>
-        <article class="proj spot tilt rv" style="--c:var(--warm)">
-          <div class="pv pv-pk" aria-hidden="true"><div class="cardm"><small>Balance</small>$1,284.50</div><div class="rowsm"><span></span><span></span><span></span></div></div>
+        <article class="proj spot tilt rv" style="--c:var(--app-pocket)">
+          <div class="pv pv-pk" aria-hidden="true"><div class="cardm"><small>Portfolio</small>$14,820<em>▲ 2.4% today</em></div><div class="rowsm"><span></span><span></span><span></span></div></div>
           <div class="pbody">
-            <div class="kicker"><span class="live"><i></i>Live</span><span>Fintech</span></div>
+            <div class="kicker"><span class="live"><i></i>Live</span><span>Fintech · React Native</span></div>
             <h3>Pocket</h3>
-            <p class="tag">A wallet on your phone, a dashboard on the web</p>
-            <p>Send money, request, scan to pay and track spending in the wallet, then watch it land on the café’s business dashboard. Two apps share one Redux store.</p>
-            <div class="stackl"><span>React</span><span>TypeScript</span><span>Redux Toolkit</span><span>Recharts</span><span>Tailwind</span></div>
+            <p class="tag">A private crypto portfolio tracker</p>
+            <p>Add what you bought and see it priced live: value, profit and loss, allocation and performance over time, with price alerts and CSV export. No account, and your holdings stay on your device. One codebase for iOS, Android and the web.</p>
+            <div class="stackl"><span>Expo</span><span>React Native</span><span>Redux Toolkit</span><span>CoinGecko API</span><span>TypeScript</span></div>
             <div class="plinks"><a href="https://muzz56.github.io/pocket-wallet/" target="_blank" rel="noopener">Open live demo ↗</a><a href="https://github.com/muzz56/pocket-wallet" target="_blank" rel="noopener">Code ↗</a></div>
             <p class="ai-note"><b>✦</b>Built with AI-assisted engineering (Claude Code)</p>
           </div>
         </article>
-        <article class="proj spot tilt rv" style="--c:var(--sky)">
+        <article class="proj spot tilt rv" style="--c:var(--app-trace)">
           <div class="pv pv-tr" aria-hidden="true"><svg viewBox="0 0 300 120"><line x1="50" y1="60" x2="150" y2="22"/><line x1="150" y1="22" x2="250" y2="60"/><line x1="250" y1="60" x2="150" y2="100"/><rect x="10" y="44" width="80" height="32" rx="16"/><text x="50" y="64" text-anchor="middle">Customer</text><rect x="110" y="6" width="80" height="32" rx="9"/><text x="150" y="26" text-anchor="middle">Claude</text><rect x="210" y="44" width="80" height="32" rx="6"/><text x="250" y="64" text-anchor="middle">MCP server</text><rect x="110" y="84" width="80" height="32" rx="4"/><text x="150" y="104" text-anchor="middle">Tools</text><circle r="5" cx="150" cy="22"><animate attributeName="cx" values="50;150;250;150;50" dur="4s" repeatCount="indefinite"/><animate attributeName="cy" values="60;22;60;100;60" dur="4s" repeatCount="indefinite"/></circle></svg></div>
           <div class="pbody">
             <div class="kicker"><span class="live"><i></i>Live</span><span>Agentic AI</span></div>
@@ -868,7 +879,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.9rem;border-top:1px sol
             <p class="ai-note"><b>✦</b>Built with AI-assisted engineering (Claude Code)</p>
           </div>
         </article>
-        <article class="proj spot tilt rv" style="--c:var(--mint)">
+        <article class="proj spot tilt rv" style="--c:var(--app-payout)">
           <div class="pv pv-po" aria-hidden="true"><div class="kb"><div class="col"><b>Contracted</b><i></i><i></i></div><div class="col"><b>Invoiced</b><i class="mv"></i></div><div class="col"><b>Paid</b><i class="ok"></i><i class="ok"></i></div></div></div>
           <div class="pbody">
             <div class="kicker"><span class="live"><i></i>Live</span><span>Creator tools</span></div>
@@ -877,6 +888,18 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.9rem;border-top:1px sol
             <p>Track ad and sponsorship deals from pitch to paid, build invoices with usage rights and agency fees, print to PDF, and see who still owes you. No sign-up, and your data stays in your browser.</p>
             <div class="stackl"><span>React</span><span>TypeScript</span><span>Zustand</span><span>dnd-kit</span><span>Tailwind</span></div>
             <div class="plinks"><a href="https://muzz56.github.io/payout-invoices/?demo" target="_blank" rel="noopener">Open live demo ↗</a><a href="https://github.com/muzz56/payout-invoices" target="_blank" rel="noopener">Code ↗</a></div>
+            <p class="ai-note"><b>✦</b>Built with AI-assisted engineering (Claude Code)</p>
+          </div>
+        </article>
+        <article class="proj spot tilt rv" style="--c:var(--app-hearth)">
+          <div class="pv pv-hb" aria-hidden="true"><div class="hb"><div class="drop"><span>Drop a photo, recording or PDF</span></div><div class="hbp"><i></i></div><div class="meta"><span>Runs on WebGPU</span><b>Uploads: 0 bytes</b></div></div></div>
+          <div class="pbody">
+            <div class="kicker"><span class="live"><i></i>Live</span><span>On-device AI</span></div>
+            <h3>Hearthbench</h3>
+            <p class="tag">AI tools that never upload your files</p>
+            <p>Eight free tools that run the model in your browser: background remover, transcription and subtitles, OCR, alt text, upscaler, PII redactor, summarizer and a private chat. Each model downloads once with your OK, then works offline.</p>
+            <div class="stackl"><span>Astro</span><span>React</span><span>Transformers.js</span><span>WebLLM</span><span>WebGPU</span></div>
+            <div class="plinks"><a href="https://muzz56.github.io/browser-ai-tools/" target="_blank" rel="noopener">Open live demo ↗</a><a href="https://github.com/muzz56/browser-ai-tools" target="_blank" rel="noopener">Code ↗</a></div>
             <p class="ai-note"><b>✦</b>Built with AI-assisted engineering (Claude Code)</p>
           </div>
         </article>
