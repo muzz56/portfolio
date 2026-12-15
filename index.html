@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muzammil, Senior Software Engineer</title>
+<meta name="description" content="Senior software engineer building web, mobile and AI agent experiences with React, Next.js, React Native and Claude.">
+<link rel="canonical" href="https://muzz56.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Muzammil">
+<meta property="og:title" content="Muzammil, Senior Software Engineer">
+<meta property="og:description" content="Senior software engineer building web, mobile and AI agent experiences with React, Next.js, React Native and Claude.">
+<meta property="og:url" content="https://muzz56.github.io/portfolio/">
+<meta property="og:image" content="https://muzz56.github.io/portfolio/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Muzammil, Senior Software Engineer. React, Next.js, React Native and AI agents.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Muzammil, Senior Software Engineer">
+<meta name="twitter:description" content="Senior software engineer building web, mobile and AI agent experiences with React, Next.js, React Native and Claude.">
+<meta name="twitter:image" content="https://muzz56.github.io/portfolio/og-image.png">
+<meta name="twitter:image:alt" content="Muzammil, Senior Software Engineer. React, Next.js, React Native and AI agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF0FB; --surface:#E1E4F6; --raised:#F8F8FE; --ink:#171A45; --muted:#4B5084; --line:#C6CAE8;
+  --accent:#5B45E0; --warm:#A85A00; --sky:#0B6F94; --particle:#2B2F7C; --particle-hot:#E08600;
+  --font:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --wrap:1120px; --pad:clamp(20px,5vw,56px);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121433; --surface:#191C44; --raised:#20245A; --ink:#ECEBFF; --muted:#A4A7D8; --line:#2E3270;
+    --accent:#B9A7FF; --warm:#FFC857; --sky:#7FD8FF; --particle:#C8BDFF; --particle-hot:#FFC857;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121433; --surface:#191C44; --raised:#20245A; --ink:#ECEBFF; --muted:#A4A7D8; --line:#2E3270;
+  --accent:#B9A7FF; --warm:#FFC857; --sky:#7FD8FF; --particle:#C8BDFF; --particle-hot:#FFC857;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.55;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px)}
+img,svg,canvas{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+
+/* Header */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.bar .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.mark{font-weight:800;font-size:1.1rem;text-decoration:none;letter-spacing:-.01em}
+.bar nav{display:flex;gap:22px;margin-left:auto}
+.bar nav a{text-decoration:none;color:var(--muted);font-size:.95rem}
+.bar nav a:hover{color:var(--ink)}
+.theme{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font:inherit;font-size:1rem;display:grid;place-items:center}
+.theme:hover{border-color:var(--accent)}
+@media (max-width:640px){.bar nav a:not(.keep){display:none}}
+
+/* Hero */
+.hero{position:relative;height:calc(100svh - 60px);min-height:620px;max-height:980px;overflow:hidden;touch-action:pan-y}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.hero-copy{position:absolute;left:0;right:0;bottom:0;padding-bottom:clamp(28px,6vh,64px);pointer-events:none}
+.hero-copy .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero-copy .lede{font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.25;font-weight:500;letter-spacing:-.015em;margin:0;max-width:30ch}
+.hero-copy .side{pointer-events:auto;justify-self:end;text-align:right}
+.hero-copy .where{color:var(--muted);margin:0 0 16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font:inherit;font-weight:600;font-size:.98rem;text-decoration:none;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn:hover{filter:brightness(1.08)}
+.hint{position:absolute;top:18px;right:var(--pad);margin:0;color:var(--muted);font-size:.85rem;pointer-events:none}
+@media (max-width:760px){
+  .hero{min-height:600px}
+  .hero-copy .wrap{grid-template-columns:1fr;gap:20px}
+  .hero-copy .side{justify-self:start;text-align:left}
+  .actions{justify-content:flex-start}
+  .hint{display:none}
+}
+
+/* Sections */
+section.block{padding:clamp(72px,12vw,140px) 0}
+h2{font-size:clamp(2rem,5.2vw,3.7rem);line-height:1.02;letter-spacing:-.03em;font-weight:750;margin:0 0 20px;max-width:18ch}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 48px;font-size:1.1rem}
+
+/* Career band */
+.band{display:flex;height:64px;border-radius:14px;overflow:hidden;gap:3px;margin-top:8px}
+.seg{display:flex;align-items:flex-end;padding:10px 12px;font-weight:650;font-size:.95rem;color:var(--bg);text-decoration:none;min-width:0;white-space:nowrap;overflow:hidden;transition:flex-grow .5s ease, filter .2s}
+.seg:hover{filter:brightness(1.1)}
+.seg.s1{background:var(--sky)}.seg.s2{background:var(--warm)}.seg.s3{background:var(--accent)}
+.gapseg{background:repeating-linear-gradient(135deg,var(--line) 0 2px,transparent 2px 8px)}
+.years{position:relative;height:28px;color:var(--muted);font-size:.85rem;margin-bottom:56px}
+.years span{position:absolute;top:8px;transform:translateX(-50%)}
+.years span:first-child{transform:none}
+.years span:last-child{transform:translateX(-100%)}
+.roles{list-style:none;margin:0;padding:0}
+.role{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:36px 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.role .when{color:var(--muted);font-size:.95rem}
+.role .when strong{display:block;color:var(--c);font-size:1rem;margin-bottom:4px}
+.role h3{font-size:clamp(1.5rem,3vw,2.1rem);margin:0;letter-spacing:-.02em;line-height:1.1}
+.role .title{margin:6px 0 0;font-weight:600}
+.role .note{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+.role ul{margin:18px 0 0;padding-left:1.1em;max-width:70ch}
+.role li{margin:0 0 8px}
+.role li::marker{color:var(--c)}
+.role.flash{animation:flash 1.2s ease}
+@keyframes flash{0%{background:color-mix(in srgb,var(--c) 18%,transparent)}100%{background:transparent}}
+.extra{display:grid;grid-template-columns:200px 1fr 1fr;gap:32px;padding:36px 0 0;border-top:1px solid var(--line);color:var(--muted)}
+.extra h3{font-size:1rem;margin:0 0 8px;color:var(--ink)}
+.extra p{margin:0 0 6px}
+@media (max-width:760px){
+  .role,.extra{grid-template-columns:1fr;gap:10px}
+  .extra>div:first-child{display:none}
+  .seg{font-size:.8rem;padding:8px}
+}
+
+/* Agent walkthrough */
+.agents{background:var(--surface)}
+.tabs{display:inline-flex;padding:4px;border:1px solid var(--line);border-radius:999px;gap:4px;margin-bottom:28px}
+.tab{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;padding:9px 18px;border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.lab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.diagram{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:12px}
+.diagram svg{display:block;width:100%;height:auto}
+.edge{stroke:var(--line);stroke-width:2;transition:stroke .3s}
+.edge.on{stroke:var(--accent);stroke-width:3}
+.node rect{fill:var(--raised);stroke:var(--line);stroke-width:1.5;transition:fill .3s, stroke .3s}
+.node text{fill:var(--ink);font-family:var(--font);font-weight:650;font-size:17px}
+.node.on rect{stroke:var(--accent);stroke-width:2.5}
+.node.src rect{fill:color-mix(in srgb,var(--accent) 22%,var(--raised))}
+.pulse{fill:var(--warm)}
+.pulse-halo{fill:var(--warm);opacity:.25}
+.caption{color:var(--muted);font-size:.88rem;margin:12px 6px 4px}
+.panel{min-height:420px;display:flex;flex-direction:column}
+.count{color:var(--muted);margin:0 0 8px;font-size:.95rem}
+.panel h3{font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.02em;line-height:1.1;margin:0 0 12px}
+.panel .body{margin:0 0 18px;max-width:52ch}
+pre{margin:0 0 18px;padding:16px 18px;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.6;color:var(--ink)}
+.reply{align-self:flex-start;max-width:42ch;background:var(--accent);color:var(--bg);padding:14px 18px;border-radius:18px 18px 18px 4px;margin:0 0 18px;font-weight:500}
+.confirm{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 18px;max-width:44ch}
+.confirm p{margin:0 0 14px;font-weight:600}
+.confirm .row{display:flex;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:8px;margin:auto 0 18px;padding-top:12px}
+.dot{width:28px;height:6px;border-radius:3px;border:0;background:var(--line);cursor:pointer;padding:0}
+.dot.done{background:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.dot.here{background:var(--accent)}
+.controls{display:flex;gap:10px;flex-wrap:wrap}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+@media (max-width:860px){.lab{grid-template-columns:1fr}.panel{min-height:0}}
+
+/* AI status */
+.tiers{display:grid;grid-template-columns:1.25fr 1fr 1fr;border-top:2px solid var(--ink)}
+.tier{padding:28px 28px 8px 0}
+.tier+.tier{padding-left:28px;border-left:1px solid var(--line)}
+.tier .state{display:inline-flex;align-items:center;gap:8px;font-weight:650;margin:0 0 14px}
+.tier .state i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tier h3{font-size:1.45rem;letter-spacing:-.02em;margin:0 0 10px;line-height:1.15}
+.tier p{margin:0;color:var(--muted)}
+.tier.won .state i{background:var(--warm)}
+.tier.daily .state i{background:var(--sky)}
+.tier.next .state i{background:transparent;border:2px solid var(--accent)}
+@media (max-width:860px){.tiers{grid-template-columns:1fr}.tier,.tier+.tier{padding:24px 0;border-left:0;border-top:1px solid var(--line)}}
+
+/* Now building */
+.rail{list-style:none;margin:0;padding:0;position:relative}
+.rail::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.rail li{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:20px;padding:16px 0 16px 36px;align-items:baseline;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.rail li::before{content:"";position:absolute;left:0;top:21px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.rail li.next::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 22%,transparent)}
+.rail .wk{color:var(--muted);font-size:.95rem}
+.rail .what{font-weight:500}
+.rail .st{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.rail li.next .st{color:var(--accent);font-weight:650}
+.footnote{color:var(--muted);margin:24px 0 0;max-width:60ch}
+@media (max-width:640px){.rail li{grid-template-columns:1fr;gap:2px}}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:200px minmax(0,1fr);margin:0}
+.skills dt{font-weight:650;padding:18px 0;border-top:1px solid var(--line)}
+.skills dd{margin:0;padding:18px 0;border-top:1px solid var(--line);font-size:clamp(1.1rem,2vw,1.45rem);letter-spacing:-.01em;color:var(--muted)}
+.skills dd b{color:var(--ink);font-weight:600}
+@media (max-width:640px){.skills{grid-template-columns:1fr}.skills dd{border-top:0;padding-top:0}}
+
+/* Contact */
+.contact h2{max-width:20ch}
+.email{display:inline-block;font-size:clamp(1.6rem,6.4vw,5.2rem);font-weight:800;letter-spacing:-.04em;line-height:1;text-decoration:none;margin:12px 0 32px;word-break:break-all;background:linear-gradient(90deg,var(--accent),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.email:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+.status{color:var(--muted);min-height:1.5em;margin:14px 0 0}
+footer{padding:40px 0 56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">Muzammil</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#agents">Agents</a>
+      <a href="#contact" class="keep">Contact</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch to dark theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="name">
+    <h1 id="name" class="sr-only">Muzammil, Senior Software Engineer</h1>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <p class="hint" aria-hidden="true">Move through the name</p>
+    <div class="hero-copy">
+      <div class="wrap">
+        <p class="lede">Senior software engineer with nine years across telecom, fintech and e-commerce. At TELUS, I build activation, payment and account experiences for Public Mobile and Koodo. Lately, I’m building AI agents that take action, not just answer.</p>
+        <div class="side">
+          <p class="where">Greater Chicago Area. Open to remote contract roles.</p>
+          <div class="actions">
+            <a class="btn" href="#contact">Get in touch</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/muzammil56/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <h2 id="work-h">Nine years of shipping web and mobile products</h2>
+      <p class="intro">Telecom, fintech and e-commerce. React and Next.js on the web, React Native on mobile, Node.js, GraphQL and Java behind them.</p>
+
+      <div class="band" role="group" aria-label="Career timeline, 2016 to now">
+        <a class="seg s1" href="#r-americloud" style="flex-grow:41">AmeriCloud</a>
+        <span class="gapseg" style="flex-grow:7" aria-hidden="true"></span>
+        <a class="seg s2" href="#r-fintelics" style="flex-grow:27">Fintelics</a>
+        <a class="seg s3" href="#r-telus" style="flex-grow:50">TELUS</a>
+      </div>
+      <div class="years" aria-hidden="true">
+        <span style="left:0">2016</span>
+        <span style="left:38.4%">2020</span>
+        <span style="left:60%">2022</span>
+        <span style="left:100%">Now</span>
+      </div>
+
+      <ul class="roles">
+        <li class="role" id="r-telus" style="--c:var(--accent)">
+          <div class="when"><strong>Nov 2022 to now</strong>4 years</div>
+          <div>
+            <h3>TELUS</h3>
+            <p class="title">Senior Frontend Engineer</p>
+            <p class="note">Contract engagement through AmeriCloud Solutions Inc.</p>
+            <ul>
+              <li>Delivered customer activation platforms across three telecom offerings, Public Mobile, Koodo Prepaid and Koodo Postpaid, using React.js, Next.js, React Native, Node.js and GraphQL.</li>
+              <li>Improved initial page load and content delivery by implementing SSR and ISR across Contentful-driven applications.</li>
+              <li>Built reusable React component libraries across two telecom brands, cutting duplicate work and keeping the UI consistent.</li>
+              <li>Enabled secure payment processing through enterprise payment gateway integrations and token-based payment sessions.</li>
+              <li>Won two internal AI hackathons within our TELUS engineering group.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="role" id="r-fintelics" style="--c:var(--warm)">
+          <div class="when"><strong>Aug 2020 to Oct 2022</strong>2 years, 3 months</div>
+          <div>
+            <h3>Fintelics</h3>
+            <p class="title">React Native Developer</p>
+            <ul>
+              <li>Built the AXpay mobile app from scratch with React Native and developed the AXpay Business web app with React for the AXIA ecosystem.</li>
+              <li>Created reusable components, managed state with Redux, and built forms, navigation and animated transitions across mobile and web.</li>
+              <li>Integrated REST APIs and worked with backend engineers to bring CMS-managed content into the apps.</li>
+              <li>Worked with QA and business analysts to resolve issues and supported releases to the App Store and Google Play.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="role" id="r-americloud" style="--c:var(--sky)">
+          <div class="when"><strong>Aug 2016 to Dec 2019</strong>3 years, 5 months</div>
+          <div>
+            <h3>AmeriCloud Solutions</h3>
+            <p class="title">Software Developer</p>
+            <p class="note">India</p>
+            <ul>
+              <li>Built React.js interfaces for an e-commerce website and a cloud-based point-of-sale system.</li>
+              <li>Developed Java microservices with Spring Boot, using Spring MVC to separate web requests from business logic.</li>
+              <li>Deployed Docker containers on Amazon EC2 and built applications on Amazon S3 and DynamoDB.</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+
+      <div class="extra">
+        <div></div>
+        <div>
+          <h3>Education</h3>
+          <p>George Brown College, postgraduate studies in blockchain and mobile application development</p>
+          <p>Osmania University, Bachelor of Engineering in Computer Science</p>
+        </div>
+        <div>
+          <h3>Languages</h3>
+          <p>English, Urdu, Hindi and Arabic</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block agents" id="agents" aria-labelledby="agents-h">
+    <div class="wrap">
+      <h2 id="agents-h">How an agent turns a request into an action</h2>
+      <p class="intro">This is how I explain tool calling. The model never touches the store. It asks, my code checks, and nothing changes until the customer agrees. The store, customer and order here are made up.</p>
+
+      <div class="tabs" role="tablist" aria-label="Scenario">
+        <button class="tab" role="tab" id="tab-lookup" aria-selected="true" data-scenario="lookup" type="button">Look up an order</button>
+        <button class="tab" role="tab" id="tab-return" aria-selected="false" data-scenario="ret" type="button">Return an item</button>
+      </div>
+
+      <div class="lab">
+        <div class="diagram">
+          <svg viewBox="0 0 520 360" role="img" aria-label="Diagram connecting Customer, Claude, My code and Store data">
+            <line class="edge" id="e-customer-model" x1="80" y1="180" x2="260" y2="56"/>
+            <line class="edge" id="e-code-model" x1="260" y1="56" x2="440" y2="180"/>
+            <line class="edge" id="e-code-data" x1="440" y1="180" x2="260" y2="304"/>
+            <line class="edge" id="e-code-customer" x1="80" y1="180" x2="440" y2="180"/>
+            <g class="node" id="n-customer"><rect x="10" y="154" width="140" height="52" rx="26"/><text x="80" y="186" text-anchor="middle">Customer</text></g>
+            <g class="node" id="n-model"><rect x="195" y="30" width="130" height="52" rx="14"/><text x="260" y="62" text-anchor="middle">Claude</text></g>
+            <g class="node" id="n-code"><rect x="370" y="154" width="140" height="52" rx="8"/><text x="440" y="186" text-anchor="middle">My code</text></g>
+            <g class="node" id="n-data"><rect x="190" y="278" width="140" height="52" rx="4"/><text x="260" y="310" text-anchor="middle">Store data</text></g>
+            <g id="pulseGroup" style="transition:opacity .4s"><circle class="pulse-halo" id="halo" r="16" cx="80" cy="180"/><circle class="pulse" id="pulse" r="7" cx="80" cy="180"/></g>
+          </svg>
+          <p class="caption">Simplified for clarity. A real loop also caps the number of turns and logs every tool call.</p>
+        </div>
+
+        <div class="panel" aria-live="polite">
+          <p class="count" id="count"></p>
+          <h3 id="stepTitle"></h3>
+          <p class="body" id="stepBody"></p>
+          <div id="stepExtra"></div>
+          <div class="dots" id="dots"></div>
+          <div class="controls">
+            <button class="btn ghost" id="backBtn" type="button">Back</button>
+            <button class="btn" id="nextBtn" type="button">Next step</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="ai" aria-labelledby="ai-h">
+    <div class="wrap">
+      <h2 id="ai-h">Where my AI work stands</h2>
+      <p class="intro">I keep a clear line between what I’ve prototyped, what I use every day and what I’m building next.</p>
+      <div class="tiers">
+        <div class="tier won">
+          <p class="state"><i></i>Prototyped, and won</p>
+          <h3>Two-time winner of internal AI hackathons at TELUS</h3>
+          <p>Within my engineering group, I built a voice and chat customer support prototype with Anthropic Claude, tool calling, speech-to-text and retrieval across nearly 100 help articles.</p>
+        </div>
+        <div class="tier daily">
+          <p class="state"><i></i>In my daily workflow</p>
+          <h3>AI-assisted engineering</h3>
+          <p>Claude Code, Claude Cowork and GitHub Copilot for building and reviewing code, plus MCP connectors to tools like Jira.</p>
+        </div>
+        <div class="tier next">
+          <p class="state"><i></i>Learning next</p>
+          <h3>Agents in production</h3>
+          <p>LangGraph, vector databases and evals, which I’m putting into practice with ShopAssist, an open-source support agent built on fictional store data.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills" aria-labelledby="skills-h" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="skills-h">Tools I reach for</h2>
+      <dl class="skills">
+        <dt>Frontend</dt><dd><b>React</b>, <b>Next.js</b>, <b>TypeScript</b>, JavaScript, Redux, Tailwind CSS</dd>
+        <dt>Mobile</dt><dd><b>React Native</b>, iOS, Android</dd>
+        <dt>Backend</dt><dd><b>Node.js</b>, Express, <b>GraphQL</b>, REST APIs, Java, Spring Boot</dd>
+        <dt>Performance</dt><dd>SSR, ISR, Core Web Vitals</dd>
+        <dt>Cloud and DevOps</dt><dd>AWS, GCP, Docker, Jenkins, CI/CD</dd>
+        <dt>AI</dt><dd><b>Claude API</b>, tool calling, agent orchestration, RAG, MCP, Whisper</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact" aria-labelledby="contact-h" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="contact-h">Hiring for React, React Native or applied AI work?</h2>
+      <a class="email" id="email" href="mailto:muzammil0526@gmail.com">muzammil0526@gmail.com</a>
+      <div class="actions" style="justify-content:flex-start">
+        <button class="btn" id="copyBtn" type="button">Copy email</button>
+        <a class="btn ghost" href="https://www.linkedin.com/in/muzammil56/" target="_blank" rel="noopener">LinkedIn profile</a>
+      </div>
+      <p class="status" id="copyStatus" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Built by Muzammil. Names, orders and amounts in the agent walkthrough are fictional.</div>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+
+  /* Theme */
+  const themeBtn = document.getElementById('themeBtn');
+  try { const saved = localStorage.getItem('theme'); if (saved === 'light' || saved === 'dark') root.dataset.theme = saved; } catch (e) {}
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : darkQuery.matches;
+  const syncThemeLabel = () => themeBtn.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme');
+  themeBtn.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncThemeLabel(); readColors(); if (!running) drawStatic();
+  });
+  darkQuery.addEventListener('change', () => { syncThemeLabel(); readColors(); if (!running) drawStatic(); });
+  syncThemeLabel();
+
+  /* Particle name */
+  const hero = document.querySelector('.hero');
+  const field = document.getElementById('field');
+  const ctx = field.getContext('2d');
+  let W = 0, H = 0, dpr = 1, parts = [], size = 2, cy = 0, amp = 20, colors, running = false, visible = true, raf = 0, t0 = 0;
+  const mouse = { x: -9999, y: -9999, on: false };
+  const BUCKETS = 5;
+
+  function hexToRgb(h) {
+    h = h.replace('#', '');
+    if (h.length === 3) h = h.split('').map(c => c + c).join('');
+    const n = parseInt(h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function readColors() {
+    const cs = getComputedStyle(root);
+    const a = hexToRgb(cs.getPropertyValue('--particle').trim() || '#2B2F7C');
+    const b = hexToRgb(cs.getPropertyValue('--particle-hot').trim() || '#E08600');
+    colors = Array.from({ length: BUCKETS }, (_, i) => {
+      const k = i / (BUCKETS - 1);
+      return `rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * k)).join(',')})`;
+    });
+  }
+
+  function build() {
+    const r = hero.getBoundingClientRect();
+    W = Math.round(r.width); H = Math.round(r.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    field.width = W * dpr; field.height = H * dpr;
+    const off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    const o = off.getContext('2d');
+    const narrow = W < 760;
+    cy = H * (narrow ? 0.3 : 0.38);
+    let fs = Math.min(W * 0.21, H * 0.3);
+    const setFont = () => o.font = `800 ${fs}px "Bricolage Grotesque", system-ui, sans-serif`;
+    setFont();
+    const tw = o.measureText('Muzammil').width;
+    if (tw > W * 0.92) { fs *= (W * 0.92) / tw; setFont(); }
+    o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#000';
+    o.fillText('Muzammil', W / 2, cy);
+    const data = o.getImageData(0, 0, W, H).data;
+    let gap = Math.max(3, Math.round(fs / 32)), pts;
+    do {
+      pts = [];
+      for (let y = 0; y < H; y += gap) for (let x = 0; x < W; x += gap) {
+        if (data[(y * W + x) * 4 + 3] > 128) pts.push([x, y]);
+      }
+      if (pts.length > 4200) gap++;
+    } while (pts.length > 4200);
+    size = Math.max(1.3, gap * 0.5);
+    amp = fs * 0.28;
+    parts = pts.map(([px, py]) => { const tx = px + (Math.random() - .5) * gap * .5, ty = py + (Math.random() - .5) * gap * .5; return {
+      tx, ty, x: tx, y: cy + Math.sin(tx * 0.025) * amp, vx: 0, vy: 0,
+      delay: 250 + (tx / W) * 1100 + Math.random() * 160, free: false
+    }; });
+    t0 = 0;
+  }
+
+  function paint(fn) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const groups = Array.from({ length: BUCKETS }, () => []);
+    for (const p of parts) groups[fn(p)].push(p);
+    groups.forEach((g, i) => {
+      if (!g.length) return;
+      ctx.fillStyle = colors[i];
+      ctx.beginPath();
+      for (const p of g) { ctx.moveTo(p.x + size / 2, p.y); ctx.arc(p.x, p.y, size / 2, 0, 6.2832); }
+      ctx.fill();
+    });
+  }
+
+  function drawStatic() {
+    for (const p of parts) { p.x = p.tx; p.y = p.ty; }
+    paint(() => 0);
+  }
+
+  function tick(now) {
+    if (!t0) t0 = now;
+    const t = now - t0, R = Math.max(70, W * 0.08), R2 = R * R;
+    for (const p of parts) {
+      if (!p.free) {
+        if (t > p.delay) { p.free = true; }
+        else { p.y = cy + Math.sin(p.tx * 0.025 + now * 0.004) * amp; p.vy = 0; continue; }
+      }
+      const wob = Math.sin(now * 0.0015 + p.tx * 0.02) * 1.1;
+      let ax = (p.tx - p.x) * 0.055, ay = (p.ty + wob - p.y) * 0.055;
+      if (mouse.on) {
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < R2 && d2 > 0.01) {
+          const d = Math.sqrt(d2), f = (1 - d / R) * 7;
+          ax += (dx / d) * f; ay += (dy / d) * f;
+        }
+      }
+      p.vx = (p.vx + ax) * 0.8; p.vy = (p.vy + ay) * 0.8;
+      p.x += p.vx; p.y += p.vy;
+    }
+    paint(p => {
+      if (!p.free) return BUCKETS - 1;
+      const s = Math.abs(p.vx) + Math.abs(p.vy);
+      return Math.min(BUCKETS - 1, Math.floor(s / 0.7));
+    });
+    raf = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (running || reduce.matches || !visible || document.hidden) return;
+    running = true; raf = requestAnimationFrame(tick);
+  }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+
+  function setup() {
+    stop(); readColors(); build();
+    if (reduce.matches) drawStatic(); else start();
+  }
+
+  hero.addEventListener('pointermove', e => {
+    const r = field.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.on = true;
+  });
+  hero.addEventListener('pointerleave', () => { mouse.on = false; });
+  hero.addEventListener('pointercancel', () => { mouse.on = false; });
+
+  new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    visible ? start() : stop();
+  }).observe(hero);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  reduce.addEventListener('change', setup);
+
+  let rt;
+  let lastW = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      const w = hero.getBoundingClientRect().width;
+      if (Math.abs(w - lastW) < 2 && parts.length) { // mobile toolbar height changes: keep particles, resize canvas only
+        const r = hero.getBoundingClientRect(); H = Math.round(r.height); field.height = H * dpr;
+        if (!running) drawStatic();
+        return;
+      }
+      lastW = w; setup();
+    }, 180);
+  });
+
+  const fontReady = document.fonts && document.fonts.load
+    ? Promise.race([document.fonts.load('800 100px "Bricolage Grotesque"'), new Promise(r => setTimeout(r, 1500))])
+    : Promise.resolve();
+  fontReady.then(() => { lastW = hero.getBoundingClientRect().width; setup(); }, () => setup());
+
+  /* Career band highlights the matching role */
+  document.querySelectorAll('.seg').forEach(a => a.addEventListener('click', () => {
+    const el = document.querySelector(a.getAttribute('href'));
+    if (!el) return;
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  }));
+
+  /* Agent walkthrough */
+  const N = { customer: [80, 180], model: [260, 56], code: [440, 180], data: [260, 304] };
+  const S = {
+    lookup: [
+      { from: 'customer', to: 'model', title: 'The customer asks',
+        body: 'A message arrives with the conversation so far. Nothing has been looked up yet.',
+        code: '{ "role": "user",\n  "content": "Where is my order #1042?" }' },
+      { from: 'model', to: 'code', title: 'Claude asks for a tool',
+        body: 'The model can’t reach the store. It replies with a tool request: the tool’s name and the inputs it wants.',
+        code: '{ "type": "tool_use",\n  "id": "toolu_01",\n  "name": "get_order",\n  "input": { "order_id": "1042" } }' },
+      { from: 'code', to: 'data', title: 'My code checks, then runs it',
+        body: 'Inputs are validated, and the order has to belong to the signed-in customer. If it doesn’t, the tool says “not found” instead of leaking someone else’s order.',
+        code: 'const order = await db.orders.get(input.order_id);\nif (!order || order.customerId !== session.customerId) {\n  return { error: "order_not_found" };\n}\nreturn { status: order.status, eta: order.eta };' },
+      { from: 'code', to: 'model', title: 'The result goes back',
+        body: 'The result is sent to Claude with the matching tool-use ID, so it knows which request this answers.',
+        code: '{ "type": "tool_result",\n  "tool_use_id": "toolu_01",\n  "content": { "status": "shipped", "eta": "2026-12-18" } }' },
+      { from: 'model', to: 'customer', title: 'Claude answers',
+        body: 'The answer is grounded in real data. The loop ends here, or after a fixed number of turns if something goes wrong.',
+        reply: 'Your order has shipped and should arrive on Friday, December 18.' }
+    ],
+    ret: [
+      { from: 'customer', to: 'model', title: 'The customer asks for a change',
+        body: 'This time the request would change something: money moves if it goes through.',
+        code: '{ "role": "user",\n  "content": "Return the shoes from my last order." }' },
+      { from: 'model', to: 'code', title: 'Claude proposes an action',
+        body: 'Claude finds the order and proposes a return. A proposal is all it is.',
+        code: '{ "type": "tool_use",\n  "name": "create_return",\n  "input": {\n    "order_id": "1042",\n    "item": "trail-runners",\n    "reason": "too small" } }' },
+      { from: 'code', to: 'data', title: 'Rules live in code',
+        body: 'The prompt can suggest. My code decides. The order must be delivered, inside the return window and under the refund limit, or it goes to a person.',
+        code: 'if (order.status !== "delivered") return deny("not_delivered");\nif (daysSince(order.deliveredAt) > 30) return deny("outside_window");\nif (item.price > REFUND_LIMIT) return escalate("needs_review");\nreturn needsConfirmation({ item, refund: item.price });' },
+      { from: 'code', to: 'customer', title: 'The customer approves the exact change',
+        body: 'Nothing happens until the customer confirms this specific return and amount.',
+        confirm: true },
+      { from: 'customer', to: 'code', title: 'Approved, once',
+        body: 'The confirmation is tied to this one action. An idempotency key means a retry or a double tap can’t start a second return.',
+        code: 'await returns.create({\n  orderId: "1042",\n  item: "trail-runners",\n  idempotencyKey: confirmation.id\n});' },
+      { from: 'code', to: 'model', title: 'The result goes back',
+        body: 'Claude learns what actually happened, not what it hoped would happen.',
+        code: '{ "type": "tool_result",\n  "content": { "return_id": "R-2291", "label": "emailed" } }' },
+      { from: 'model', to: 'customer', title: 'Claude confirms',
+        body: 'The customer hears exactly what changed.',
+        reply: 'Your return is started. A prepaid label is on its way to your email, and $89.00 will go back to your card once the shoes arrive.' }
+    ],
+    cancel: { from: 'customer', to: 'code', title: 'The customer says no',
+      body: 'My code records the refusal and tells Claude. No return is created, and Claude would have to ask again before trying.',
+      reply: 'No problem, I haven’t changed anything. Is there anything else I can help with?' }
+  };
+
+  let scenario = 'lookup', idx = 0, cancelled = false, anim = 0;
+  const $ = id => document.getElementById(id);
+  const pulse = $('pulse'), halo = $('halo');
+
+  function movePulse(a, b) {
+    cancelAnimationFrame(anim);
+    const [x1, y1] = N[a], [x2, y2] = N[b];
+    const set = (x, y) => { for (const c of [pulse, halo]) { c.setAttribute('cx', x); c.setAttribute('cy', y); } };
+    const g = document.getElementById('pulseGroup');
+    if (reduce.matches) { set(x2, y2); g.style.opacity = 0; return; }
+    g.style.opacity = 1;
+    const t0 = performance.now(), dur = 850;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      set(x1 + (x2 - x1) * e, y1 + (y2 - y1) * e);
+      if (k < 1) anim = requestAnimationFrame(step); else g.style.opacity = 0;
+    };
+    anim = requestAnimationFrame(step);
+  }
+
+  function render() {
+    const list = S[scenario];
+    const st = cancelled ? S.cancel : list[idx];
+    document.querySelectorAll('.edge').forEach(e => e.classList.remove('on'));
+    document.querySelectorAll('.node').forEach(n => n.classList.remove('on', 'src'));
+    const key = [st.from, st.to].sort().join('-');
+    const edge = $('e-' + key); if (edge) edge.classList.add('on');
+    $('n-' + st.from).classList.add('src', 'on');
+    $('n-' + st.to).classList.add('on');
+    movePulse(st.from, st.to);
+
+    $('count').textContent = cancelled ? 'Ended early' : `Step ${idx + 1} of ${list.length}`;
+    $('stepTitle').textContent = st.title;
+    $('stepBody').textContent = st.body;
+    const extra = $('stepExtra'); extra.innerHTML = '';
+    if (st.code) { const pre = document.createElement('pre'); const c = document.createElement('code'); c.textContent = st.code; pre.appendChild(c); extra.appendChild(pre); }
+    if (st.reply) { const r = document.createElement('p'); r.className = 'reply'; r.textContent = st.reply; extra.appendChild(r); }
+    if (st.confirm) {
+      const box = document.createElement('div'); box.className = 'confirm';
+      box.innerHTML = '<p>Return Trail runners and refund $89.00 to the card ending 4242?</p><div class="row"><button class="btn" type="button" data-act="yes">Confirm return</button><button class="btn ghost" type="button" data-act="no">Cancel</button></div>';
+      box.addEventListener('click', e => {
+        const act = e.target.closest('button')?.dataset.act;
+        if (act === 'yes') { idx++; render(); $('nextBtn').focus(); }
+        if (act === 'no') { cancelled = true; render(); $('nextBtn').focus(); }
+      });
+      extra.appendChild(box);
+    }
+
+    const dots = $('dots'); dots.innerHTML = '';
+    list.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.type = 'button'; d.className = 'dot' + (!cancelled && i === idx ? ' here' : i < idx || (cancelled && i <= idx) ? ' done' : '');
+      d.setAttribute('aria-label', `Go to step ${i + 1}`);
+      d.addEventListener('click', () => { cancelled = false; idx = i; render(); });
+      dots.appendChild(d);
+    });
+
+    const end = cancelled || idx === list.length - 1;
+    $('backBtn').disabled = idx === 0 && !cancelled;
+    const next = $('nextBtn');
+    next.textContent = end ? 'Start over' : 'Next step';
+    next.disabled = !!st.confirm && !cancelled;
+  }
+
+  $('nextBtn').addEventListener('click', () => {
+    const list = S[scenario];
+    if (cancelled || idx === list.length - 1) { idx = 0; cancelled = false; }
+    else idx++;
+    render();
+  });
+  $('backBtn').addEventListener('click', () => {
+    if (cancelled) cancelled = false; else if (idx > 0) idx--;
+    render();
+  });
+  document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+    scenario = tab.dataset.scenario; idx = 0; cancelled = false; render();
+  }));
+  render();
+
+  /* Copy email */
+  $('copyBtn').addEventListener('click', async () => {
+    const email = 'muzammil0526@gmail.com', status = $('copyStatus');
+    try {
+      await navigator.clipboard.writeText(email);
+      status.textContent = 'Email copied.';
+    } catch (e) {
+      const range = document.createRange(); range.selectNodeContents($('email'));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      status.textContent = 'Email selected. Press Ctrl+C or Cmd+C to copy it.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
