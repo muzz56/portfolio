@@ -452,6 +452,7 @@ pre{margin:0 0 18px;padding:16px 18px;background:var(--bg);border:1px solid var(
 .pv{position:relative;height:190px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--c) 30%,transparent),transparent 60%),radial-gradient(circle at 80% 90%,color-mix(in srgb,var(--c) 18%,transparent),transparent 55%),var(--bg2);border-bottom:1px solid var(--line)}
 .pbody{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
 .pbody .kicker{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.8rem;color:var(--muted)}
+.plinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.plinks a{display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;border:1px solid color-mix(in oklab,var(--c) 45%,transparent);color:var(--c);font-weight:600;font-size:.92rem;text-decoration:none;position:relative;z-index:2}.plinks a:hover,.plinks a:focus-visible{background:color-mix(in oklab,var(--c) 14%,transparent)}
 .pbody .live{display:inline-flex;align-items:center;gap:6px;color:var(--c);font-weight:650}
 .pbody .live i{width:7px;height:7px;border-radius:50%;background:var(--c);animation:live 2.4s infinite}
 .proj h3{margin:0;font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.03em;line-height:1.05}
@@ -596,6 +597,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.9rem;border-top:1px sol
             <p class="note">Contract engagement through AmeriCloud Solutions Inc.</p>
             <ul>
               <li>Delivered customer activation platforms across three telecom offerings, Public Mobile, Koodo Prepaid and Koodo Postpaid, using React.js, Next.js, React Native, Node.js and GraphQL.</li>
+              <li>Built customer journeys for Public Mobile and Koodo over the years, across the web, the mobile app, account management portals and postpaid applications: activation, phone upgrades, number transfer and plan changes.</li>
               <li>Improved initial page load and content delivery by implementing SSR and ISR across Contentful-driven applications.</li>
               <li>Built reusable React component libraries across two telecom brands, cutting duplicate work and keeping the UI consistent.</li>
               <li>Enabled secure payment processing through enterprise payment gateway integrations and token-based payment sessions.</li>
@@ -805,7 +807,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.9rem;border-top:1px sol
             <div class="kicker"><span class="live"><i></i>Building now</span><span>Telecom</span></div>
             <h3>Activate</h3>
             <p class="tag">Carrier self-serve, end to end</p>
-            <p>eSIM and SIM activation, number transfer, phone upgrades, plan changes and a tokenized checkout, with an account dashboard after.</p>
+            <p>eSIM and SIM activation, number transfer, phone upgrades, plan changes and a tokenized checkout, with an account dashboard after. It follows the journeys I’ve built at TELUS for Public Mobile and Koodo, rebuilt with a fictional brand and original code.</p>
             <div class="stackl"><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>Stripe test mode</span><span>ISR</span></div>
             <p class="ai-note"><b>✦</b>Built with AI-assisted engineering (Claude Code)</p>
           </div>
@@ -824,11 +826,12 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.9rem;border-top:1px sol
         <article class="proj spot tilt rv" style="--c:var(--sky)">
           <div class="pv pv-tr" aria-hidden="true"><svg viewBox="0 0 300 120"><line x1="50" y1="60" x2="150" y2="22"/><line x1="150" y1="22" x2="250" y2="60"/><line x1="250" y1="60" x2="150" y2="100"/><rect x="10" y="44" width="80" height="32" rx="16"/><text x="50" y="64" text-anchor="middle">Customer</text><rect x="110" y="6" width="80" height="32" rx="9"/><text x="150" y="26" text-anchor="middle">Claude</text><rect x="210" y="44" width="80" height="32" rx="6"/><text x="250" y="64" text-anchor="middle">MCP server</text><rect x="110" y="84" width="80" height="32" rx="4"/><text x="150" y="104" text-anchor="middle">Tools</text><circle r="5" cx="150" cy="22"><animate attributeName="cx" values="50;150;250;150;50" dur="4s" repeatCount="indefinite"/><animate attributeName="cy" values="60;22;60;100;60" dur="4s" repeatCount="indefinite"/></circle></svg></div>
           <div class="pbody">
-            <div class="kicker"><span class="live"><i></i>Building now</span><span>Agentic AI</span></div>
+            <div class="kicker"><span class="live"><i></i>Live</span><span>Agentic AI</span></div>
             <h3>Agent Trace Lab</h3>
             <p class="tag">Watch an AI agent think in tools</p>
-            <p>An MCP server for a fictional carrier, plus a live view of every tool call Claude makes, with consent before changes and actions that can’t run twice.</p>
-            <div class="stackl"><span>MCP</span><span>Claude API</span><span>Node.js</span><span>Next.js</span><span>Streaming</span></div>
+            <p>A visual debugger for AI agent runs. Replay recorded MCP tool calls on a timeline or graph, scrub through retries, errors and a human-approval guardrail, compare two runs, or drop in your own trace.</p>
+            <div class="stackl"><span>React</span><span>TypeScript</span><span>Vite</span><span>Tailwind</span><span>zod</span></div>
+            <div class="plinks"><a href="https://muzz56.github.io/agent-trace-lab/" target="_blank" rel="noopener">Open live demo ↗</a><a href="https://github.com/muzz56/agent-trace-lab" target="_blank" rel="noopener">Code ↗</a></div>
             <p class="ai-note"><b>✦</b>Built with AI-assisted engineering (Claude Code)</p>
           </div>
         </article>
