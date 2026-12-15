@@ -516,6 +516,13 @@ pre{margin:0 0 18px;padding:16px 18px;background:var(--bg);border:1px solid var(
 .pv-hb .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.66rem;color:var(--muted)}.pv-hb .meta b{color:var(--c);font-weight:500}
 @keyframes hbload{0%{transform:scaleX(.08)}70%,100%{transform:scaleX(1.6)}}
 @media (prefers-reduced-motion:reduce){.pv-hb .hbp i{animation:none}}
+.pv-api .gq{display:grid;gap:8px;width:min(90%,330px)}
+.pv-api pre{margin:0;font:400 .7rem/1.5 var(--mono);padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--muted);white-space:pre;overflow:hidden}
+.pv-api pre b{color:var(--c);font-weight:500}.pv-api pre i{font-style:normal;color:var(--ink)}
+.pv-api pre.res{white-space:pre-wrap;border-color:color-mix(in srgb,var(--c) 45%,transparent);animation:apires 3.6s ease-in-out infinite}
+.pv-api .cl{display:flex;gap:8px;flex-wrap:wrap}.pv-api .cl span{font-size:.64rem;font-weight:650;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+@keyframes apires{0%,20%{opacity:.25;transform:translateY(4px)}35%,100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pv-api pre.res{animation:none}}
 @media (max-width:760px){.projects{grid-template-columns:1fr}}
 
 /* Contact */
@@ -852,6 +859,22 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.9rem;border-top:1px sol
             <p>Onboarding with OTP and biometrics, eSIM or SIM, a new or transferred number, then tabs for usage, payments, add-ons, rewards and support. It follows the mobile journeys I’ve built at TELUS for Public Mobile and Koodo, rebuilt with a fictional brand and original code.</p>
             <div class="stackl"><span>Expo</span><span>React Native</span><span>Expo Router</span><span>Reanimated</span><span>TypeScript</span></div>
             <div class="plinks"><a href="https://muzz56.github.io/nimbus-app/" target="_blank" rel="noopener">Open live demo ↗</a><a href="https://github.com/muzz56/nimbus-app" target="_blank" rel="noopener">Code ↗</a></div>
+            <p class="ai-note"><b>✦</b>Built with AI-assisted engineering (Claude Code)</p>
+          </div>
+        </article>
+        <article class="proj spot tilt rv" style="--c:var(--app-nimbus)">
+          <div class="pv pv-api" aria-hidden="true"><div class="gq"><pre><b>query</b> {
+  plan(id: <i>"breeze"</i>) {
+    name  dataGb  network
+  }
+}</pre><pre class="res">{ "name": <i>"Breeze"</i>, "dataGb": <i>40</i>, "network": <i>"5G+"</i> }</pre><div class="cl"><span>Activate · web</span><span>Nimbus · iOS / Android</span></div></div></div>
+          <div class="pbody">
+            <div class="kicker"><span class="live"><i></i>Live</span><span>Backend · GraphQL</span></div>
+            <h3>Nimbus API</h3>
+            <p class="tag">One GraphQL API for the web and mobile apps</p>
+            <p>The backend built for Activate and the Nimbus app: sign-in with emailed codes and rotating refresh tokens, quotes and promo codes, checkout that never charges twice, live order status over server-sent events, rate limits and per-customer access checks, on Postgres.</p>
+            <div class="stackl"><span>GraphQL Yoga</span><span>Prisma</span><span>Postgres (Neon)</span><span>Vercel Functions</span><span>TypeScript</span><span>zod</span></div>
+            <div class="plinks"><a href="https://nimbus-api-omega.vercel.app/api/graphql" target="_blank" rel="noopener">Open GraphQL playground ↗</a><a href="https://github.com/muzz56/nimbus-api" target="_blank" rel="noopener">Code ↗</a></div>
             <p class="ai-note"><b>✦</b>Built with AI-assisted engineering (Claude Code)</p>
           </div>
         </article>
