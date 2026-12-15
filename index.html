@@ -480,6 +480,18 @@ pre{margin:0 0 18px;padding:16px 18px;background:var(--bg);border:1px solid var(
 .pv-tr rect{fill:var(--raised);stroke:var(--c);stroke-width:1.5}
 .pv-tr text{fill:var(--ink);font:600 12px var(--font)}
 .pv-tr circle{fill:var(--warm)}
+.pv-nb .ph{width:104px;height:150px;border-radius:20px;border:2px solid var(--line2);background:var(--bg);display:grid;grid-template-rows:1fr auto;padding:12px 10px 8px}
+.pv-nb .nbr{position:relative;display:grid;place-items:center}
+.pv-nb .nbr svg{width:78px;height:78px;transform:rotate(-90deg)}
+.pv-nb .nbr circle{fill:none;stroke:color-mix(in srgb,var(--ink) 12%,transparent);stroke-width:3.5}
+.pv-nb .nbr circle.v{stroke:var(--c);stroke-linecap:round;stroke-dasharray:94.2;stroke-dashoffset:30;animation:nbring 3.6s ease-in-out infinite}
+.pv-nb .nbr b{position:absolute;font-size:.92rem;font-weight:750;text-align:center;line-height:1}
+.pv-nb .nbr small{display:block;font-size:.5rem;font-weight:600;color:var(--muted);margin-top:3px}
+.pv-nb .nbt{display:flex;justify-content:space-around}
+.pv-nb .nbt i{width:12px;height:12px;border-radius:4px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.pv-nb .nbt i.on{background:var(--c)}
+@keyframes nbring{0%,100%{stroke-dashoffset:30}50%{stroke-dashoffset:52}}
+@media (prefers-reduced-motion:reduce){.pv-nb .nbr circle.v{animation:none}}
 .pv-po .kb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(88%,330px);align-items:start}
 .pv-po .col{display:grid;gap:7px;padding:8px;border-radius:12px;border:1px solid var(--line2);background:var(--bg)}
 .pv-po .col b{font-size:.62rem;font-weight:650;color:var(--muted);letter-spacing:.02em}
@@ -817,6 +829,18 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.9rem;border-top:1px sol
             <p class="tag">Carrier self-serve, end to end</p>
             <p>eSIM and SIM activation, number transfer, phone upgrades, plan changes and a tokenized checkout, with an account dashboard after. It follows the journeys I’ve built at TELUS for Public Mobile and Koodo, rebuilt with a fictional brand and original code.</p>
             <div class="stackl"><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>Stripe test mode</span><span>ISR</span></div>
+            <p class="ai-note"><b>✦</b>Built with AI-assisted engineering (Claude Code)</p>
+          </div>
+        </article>
+        <article class="proj spot tilt rv" style="--c:var(--mint)">
+          <div class="pv pv-nb" aria-hidden="true"><div class="ph"><div class="nbr"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15"/></svg><b>12.4<small>GB left</small></b></div><div class="nbt"><i></i><i class="on"></i><i></i><i></i></div></div></div>
+          <div class="pbody">
+            <div class="kicker"><span class="live"><i></i>Live</span><span>React Native</span></div>
+            <h3>Nimbus</h3>
+            <p class="tag">A carrier’s self-care app, on iOS, Android and the web</p>
+            <p>Onboarding with OTP and biometrics, eSIM or SIM, a new or transferred number, then tabs for usage, payments, add-ons, rewards and support. It follows the mobile journeys I’ve built at TELUS for Public Mobile and Koodo, rebuilt with a fictional brand and original code.</p>
+            <div class="stackl"><span>Expo</span><span>React Native</span><span>Expo Router</span><span>Reanimated</span><span>TypeScript</span></div>
+            <div class="plinks"><a href="https://muzz56.github.io/nimbus-app/" target="_blank" rel="noopener">Open live demo ↗</a><a href="https://github.com/muzz56/nimbus-app" target="_blank" rel="noopener">Code ↗</a></div>
             <p class="ai-note"><b>✦</b>Built with AI-assisted engineering (Claude Code)</p>
           </div>
         </article>
